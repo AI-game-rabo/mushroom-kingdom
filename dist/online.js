@@ -1,8 +1,11 @@
 (() => {
   'use strict';
   const C = window.MUSHROOM_CONFIG;
-  const liveSite = 'https://mushroom-boss-world-forest.kuwahara-dev7.chatgpt.site';
-  const api = location.origin === liveSite ? 'https://mushroom-online-guild.kuwahara-dev7.chatgpt.site/api/online' : '/api/online';
+  const liveOrigins = new Set([
+    'https://mushroom-boss-world-forest.kuwahara-dev7.chatgpt.site',
+    'https://ai-game-rabo.github.io'
+  ]);
+  const api = liveOrigins.has(location.origin) ? 'https://mushroom-online-guild.kuwahara-dev7.chatgpt.site/api/online' : '/api/online';
   const entry = document.getElementById('online-open');
   const entryLabel = entry.querySelector('[data-online-label]');
   const dialog = document.getElementById('online-guild');

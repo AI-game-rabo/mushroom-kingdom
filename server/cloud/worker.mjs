@@ -1,5 +1,5 @@
 import { initialOnlineState, onlineAction, onlineIdentity } from './online.mjs';
-import { frontend, stages, characters } from './catalog.mjs';
+import { frontends, stages, characters } from './catalog.mjs';
 
 export default {
   async fetch(request, env) {
@@ -12,7 +12,7 @@ export default {
       'Vary': 'Origin'
     };
     const reply = (data, status = 200) => Response.json(data, { status, headers });
-    if (origin && origin !== frontend) return reply({ error: 'このサイトからは接続できません。' }, 403);
+    if (origin && !frontends.includes(origin)) return reply({ error: 'このサイトからは接続できません。' }, 403);
     if (origin) headers['Access-Control-Allow-Origin'] = origin;
     if (request.method === 'OPTIONS' && ['/api/online', '/api/online/health'].includes(pathname)) {
       return new Response(null, { status: 204, headers: {

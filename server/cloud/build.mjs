@@ -11,12 +11,15 @@ const target = resolve(dir);
 mkdirSync(resolve(target, '.openai'), { recursive: true });
 mkdirSync(resolve(target, 'dist/server'), { recursive: true });
 const config = globalThis.MUSHROOM_CONFIG;
-const frontend = 'https://mushroom-boss-world-forest.kuwahara-dev7.chatgpt.site';
+const frontends = [
+  'https://mushroom-boss-world-forest.kuwahara-dev7.chatgpt.site',
+  'https://ai-game-rabo.github.io'
+];
 const stages = config.stages.map(({ label, name, coins, materials }) => ({ label, name, coins, materials }));
 const ids = config.characters.filter(c => !c.disabled).map(c => c.id);
 const model = readFileSync(new URL('../online.mjs', import.meta.url), 'utf8');
 const handler = readFileSync(new URL('./worker.mjs', import.meta.url), 'utf8').replace(/^import .*;\n/gm, '');
 writeFileSync(resolve(target, '.openai/hosting.json'), JSON.stringify({ project_id: projectId, d1: 'DB' }) + '\n');
-writeFileSync(resolve(target, 'dist/server/index.js'), model + '\nconst frontend = ' + JSON.stringify(frontend) +
+writeFileSync(resolve(target, 'dist/server/index.js'), model + '\nconst frontends = ' + JSON.stringify(frontends) +
   ';\nconst stages = ' + JSON.stringify(stages) + ';\nconst characters = new Set(' + JSON.stringify(ids) + ');\n' + handler);
 cpSync(new URL('./drizzle', import.meta.url), resolve(target, 'drizzle'), { recursive: true });
