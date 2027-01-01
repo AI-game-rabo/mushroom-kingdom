@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>キノコ王国無双</title>
+  <script>
+    const game = new URL("./dist/", location.href);
+    game.search = location.search;
+    game.hash = location.hash;
+    location.replace(game.href);
+  </script>
+</head>
+<body>
+  <a href="./dist/">キノコ王国無双を開く</a>
+</body>
+</html>
