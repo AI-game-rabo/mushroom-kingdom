@@ -1,0 +1,30 @@
+{
+  "mutation-space": {
+    "original": "1-82ECE0FF-F71D-4E9A-93C9-12FF22992D35.PNG",
+    "deployed": "art/ui/mutation-space.png"
+  },
+  "luck": {
+    "original": "2-A8CCC1B6-9131-4E5E-906C-33C59B036740.PNG",
+    "deployed": "art/ui/luck.png"
+  },
+  "mutation-magma": {
+    "original": "3-DB39633C-8067-4B39-B7FC-C83EAA60469E.PNG",
+    "deployed": "art/ui/mutation-magma.png"
+  },
+  "player-level": {
+    "original": "4-8ABF97BA-759D-4A3A-836F-E10DC63328B5.PNG",
+    "deployed": "art/ui/player-level.png"
+  },
+  "mutation-star": {
+    "original": "5-3E1F22F6-D4E4-4EAE-AD0E-8CDAED9F9D16.PNG",
+    "deployed": "art/ui/mutation-star.png"
+  },
+  "mutation-fossil": {
+    "original": "6-C591A471-E268-4189-91D3-EDC860D952F3.PNG",
+    "deployed": "art/ui/mutation-fossil.png"
+  },
+  "upgrade": {
+    "original": "7-40D4D120-F58B-4461-81DA-EF9D32EFD733.PNG",
+    "deployed": "art/ui/upgrade.png"
+  }
+}

@@ -1,0 +1,24 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const C=require('../dist/config.js'),E=require('../dist/live-events.js'),L=require('../dist/lucky-system.js'),g=require('../dist/game.js');
+const seq=values=>()=>values.length?values.shift():.99;
+test('legacy blocks merge by tier and mutation, conserve total count, and open exactly one at a time',()=>{
+ const s=g.initial();s.luckyBlocks=[{uid:'old-1',tier:'rare',mutation:null},{uid:'old-2',tier:'rare',mutation:null},{uid:'old-3',tier:'secret',mutation:'star',count:2},{uid:'old-4',tier:'secret',mutation:'space'}];s.tickets=76;s.stage=33;E.normalize(s);assert.equal(s.luckyBlocks.length,3);assert.equal(s.luckyBlocks[0].count,2);assert.equal(s.luckyBlocks.reduce((n,b)=>n+b.count,0),5);E.normalize(s);assert.equal(s.luckyBlocks.reduce((n,b)=>n+b.count,0),5);
+ L.grantBlock(s,{tier:'rare'},()=>.99);assert.equal(s.luckyBlocks[0].count,3);for(let n=2;n>=0;n--){const result=L.openBlock(s,'old-1',()=>0);assert.equal(result.openedBlock.count,1);assert.equal(s.luckyBlocks.find(b=>b.uid==='old-1')?.count||0,n)}const saved=JSON.stringify(s);assert.throws(()=>L.openBlock(s,'old-1'));assert.equal(JSON.stringify(s),saved);assert.equal(s.tickets,76);assert.equal(s.stage,33);
+});
+test('luck inventory requires ownership; lower multipliers cannot replace higher; same multiplier extends; x16 is one in a thousand drops',()=>{
+ const s=g.initial();for(const f of [2,4,8,16])L.grantLuck(s,f,2);const now=1000000;assert.equal(L.activeLuck(s,now),1);L.activateLuck(s,4,now);assert.equal(L.activeLuck(s,now),4);const end=s.luckUntil;L.activateLuck(s,4,now+100);assert.equal(s.luckUntil,end+C.personalLuck.durationMs);const before=JSON.stringify(s);assert.throws(()=>L.activateLuck(s,2,now));assert.equal(JSON.stringify(s),before);assert.throws(()=>L.activateLuck(s,4,now));L.activateLuck(s,8,now+200);assert.equal(s.luckUntil,now+200+C.personalLuck.durationMs);assert.equal(L.activeLuck(s,s.luckUntil),1);
+ const rolls=Array.from({length:10000},(_,n)=>L.rollLuck(()=>(n+.5)/10000));assert.equal(rolls.filter(n=>n===16).length,10);assert.ok(rolls.every(n=>n<=16));s.luckItems[32]=2;s.luckItems[50]=1;s.luckFactor=50;s.luckUntil=now+5000;
+ assert.equal(L.activeLuck(s,now),1);assert.throws(()=>L.activateLuck(s,32,now));assert.throws(()=>L.grantLuck(s,50));assert.equal(s.luckItems[32],2);
+ L.activateLuck(s,8,now);assert.equal(L.activeLuck(s,now),8);const banner=C.banners.find(b=>b.id==='newyear');assert.deepEqual(E.rates(banner,now,16),E.rates(banner,now,1));
+});
+test('all facilities have different output; level upgrades increase base rewards dramatically and rare finds are snapshotted once',()=>{
+ const s=g.initial(),id=19;s.team=[null,null,null];s.levels[id]=5;s.coins=1e9;s.materials=1e9;const signatures=new Set(C.jobs.map(j=>Object.keys(g.jobRewards(s,j,id,0)).sort().join(',')));assert.equal(signatures.size,3);
+ const j=C.jobs[0],first=g.jobInfo(s,j);g.upgradeJob(s,j);const next=g.jobInfo(s,j);assert.ok(next.coins>first.coins*1.6);assert.ok(next.rewards.herbs>first.rewards.herbs*1.6);assert.ok(next.seconds<first.seconds);
+ g.assign(s,j,id,0,()=>0);assert.ok(s.jobs[j.id].finds.fossil_star>0);assert.ok(s.jobs[j.id].finds.potions>0);assert.ok(s.jobs[j.id].finds.luck2>0);const raw=JSON.parse(JSON.stringify(s)),promised=raw.jobs[j.id],expected={...promised.rewards,...promised.finds};g.upgradeJob(raw,j);assert.deepEqual(raw.jobs[j.id],promised);const oldHerbs=raw.herbs,received=g.collect(raw,j,promised.end);assert.deepEqual(received,expected);assert.equal(raw.herbs,oldHerbs+expected.herbs);assert.equal(raw.fossils.star,expected.fossil_star);assert.equal(raw.potions,expected.potions);assert.equal(raw.luckItems[2],1);const after=JSON.stringify(raw);assert.throws(()=>g.collect(raw,j,promised.end));assert.equal(JSON.stringify(raw),after);
+ assert.equal(g.jobFinds(s,j,seq([1,1,0,.99995])).luck16,1);
+ const legacy=g.initial();legacy.jobs[j.id]={end:0,char:19,rewards:{coins:123,materials:4}};const coins=legacy.coins;g.collect(legacy,j,0);assert.equal(legacy.coins,coins+123);assert.equal(legacy.luckItems[16],0);
+});
+test('missions retain beginner rewards and claim IDs while limiting lifetime normal ticket supply',()=>{
+ const s=g.initial();assert.equal(C.missions.find(m=>m.id==='0').goal,1);assert.equal(C.missions.find(m=>m.id==='0').rewards.tickets,10);assert.equal(C.missions.find(m=>m.id==='1').goal,5);assert.equal(C.missions.find(m=>m.id==='1').rewards.tickets,20);assert.ok(C.missions.reduce((n,m)=>n+(m.rewards.tickets||0),0)<220);assert.ok(C.missions.filter(m=>!['0','1'].includes(m.id)).every(m=>(m.rewards.tickets||0)<=3));
+ s.claims['wins-100']=true;s.wins=10000;const balance=s.tickets;assert.throws(()=>g.claimMission(s,'wins-100'));assert.equal(s.tickets,balance);assert.ok(C.weeklyMissions.every(m=>(m.rewards.eventTickets||0)<=1));
+});

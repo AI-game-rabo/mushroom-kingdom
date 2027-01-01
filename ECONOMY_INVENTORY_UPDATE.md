@@ -1,0 +1,9 @@
+# Inventory, facilities and feedback revision
+
+- Existing saves, currency balances and mission claim IDs remain intact. Legacy blocks merge by tier + mutation; opening consumes exactly one. Luck items use numeric multiplier buckets, with existing timed x2 buffs retained.
+- Facilities have three different guaranteed reward sets. The reward multiplier at facility level L is `1 + .6*(L-1) + .09*(L-1)^2`. Dispatch freezes level, duration, guaranteed rewards and random finds. Collect applies the saved results exactly once. Legacy dispatches retain their original payout.
+- Rare finds include fossils, potions and luck. Among granted luck items: x2 77%, x4 20%, x8 2.9%, x16 0.1%. These are NOT per-gacha drop rates. Luck is activated from a confirmation dialog for 15 minutes. Same factor extends; higher replaces with a new 15 minutes; lower cannot overwrite. Events and personal luck use the maximum factor, not a product. Ignore-luck banners remain unaffected.
+- Beginner mission IDs 0/1 unchanged. Other normal/event goals rise; normal ticket awards cap at three. Normal mission lifetime total is 134 tickets. Already claimed rewards are never clawed back or reset. Coins/material rewards increase instead.
+- Team roster is a finite native scroll-snap rail, with rarity entry tiles, return tiles, and state-preserving equipment updates. No looping or automatic wrap-around.
+- Reveal screens use visual-viewport height with fixed body, bounded content and compact ten-pull results. Short sample-based harvest strokes queue only for actual cut cells, at 65 ms intervals, stop on release/leave, and remain governed by sound/haptics preferences and the voice cap. Ten-pull result pops and cards are staggered together.
+- No additional music was fetched or generated. Maou Damashii recordings must be supplied by the user before adding further screen-specific tracks. Current CC0 music continues unchanged.

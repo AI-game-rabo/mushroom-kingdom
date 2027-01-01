@@ -1,0 +1,49 @@
+.world .hero{min-height:clamp(186px,29svh,310px)}
+.world .facilities{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.world .facility{min-height:78px;padding:6px 0;gap:2px;min-width:0}
+.world .facility img{width:55px;height:46px;object-fit:contain}
+.world .facility small,.job-card[hidden]{display:none!important}
+.world .facility strong{font-size:clamp(13px,3.6vw,17px)}
+@media(max-width:560px){.world .hero-copy p{display:none}.world .hero-copy{padding:12px}.world .hero-copy h1{font-size:25px}.world .hero .raid{min-height:42px}.world .festival-home-link span{font-size:11px;max-width:42%}}
+#game-page .train-rail .g-grid{display:flex;position:relative;overflow-x:auto;scroll-snap-type:x proximity;padding:7px;gap:9px;margin:0;touch-action:pan-x pan-y}
+#game-page .train-rail .g-card{flex:0 0 88px;scroll-snap-align:start;height:104px;min-height:0;padding:4px;gap:0;overflow:hidden}
+#game-page .train-rail .g-card.chosen{outline:3px solid #ffdb68;outline-offset:1px}
+#game-page .train-rail .g-card .g-sprite{height:51px;width:100%;object-fit:contain}
+.train-rail :is(.talent-label,.evolution-label,small:last-child){display:none}
+.train-rail .g-card strong,.train-rail .g-card small{font-size:11px;line-height:1.2}
+.train-focus{position:relative;margin:8px 0;background:linear-gradient(100deg,#09243cdc,#164f57ef),url(art/village.webp) center/cover;border:1px solid #ffe496;border-radius:16px;overflow:hidden}
+#game-page .train-focus>.g-sprite{position:absolute;right:7px;top:4px;width:64px;height:64px;object-fit:contain}
+#game-page .train-focus .g-row{display:block;background:none;margin:0;border:none;padding:12px}
+.train-focus .g-row>div{padding-right:56px}
+#game-page .train-focus button{width:100%;min-height:44px;margin-top:5px}
+.train-guide{padding:14px;background:#071b32aa;border-radius:12px}
+.village-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(transparent,#061d30ba),url(art/village.webp) center 58%/cover;padding:10px 6px;gap:5px;border-radius:18px;border:1px solid #b89c5e;margin-bottom:9px}
+.village-map button{background:#08263eaf;border:1px solid #ffffff48;color:white;border-radius:12px;display:grid;justify-items:center;padding:4px 0;font:700 clamp(11px,3vw,15px) system-ui;min-width:0}
+.village-map button[aria-pressed=true]{background:#634718bb;border-color:#ffda66;box-shadow:inset 0 0 16px #ffcf4355}
+.village-map img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 3px #02111b)}
+.village-map small{color:#fff4b7;font-size:11px}
+.village-map .site-rank-2 img{filter:drop-shadow(0 0 6px #67efff)}
+.village-map .site-rank-3 img{filter:drop-shadow(0 0 9px #ffdf58);transform:scale(1.12)}
+#game-page .g-job-list{display:block}
+#game-page .job-card{padding:10px}
+#game-page .festival-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}
+#game-page .festival-tabs button{padding:5px 0;font-size:13px;min-width:0;min-height:42px}
+#game-page .festival-panel{padding:12px}
+#game-page .festival-panel button:disabled{opacity:.5}
+#game-page .gacha-screen .music-banner-image{max-height:21svh;object-fit:contain}
+#game-page .gacha-screen .gacha-actions{margin:6px 0;gap:6px}
+#game-page .gacha-screen :is(h3,p){margin:5px auto}
+#event-atmosphere .fx-lava:before{clip-path:none;height:100%;background:radial-gradient(ellipse 14% 60% at left bottom,#ff8f29,transparent),radial-gradient(ellipse 14% 60% at right bottom,#ff4b0e,transparent);opacity:.8}
+#event-atmosphere .fx-lava .event-shape{top:auto;bottom:-18px;left:calc(var(--x)*.12);width:7px;height:18px;border-radius:75% 20%;background:linear-gradient(#ff5120,#ffed94);animation:cinder-rise var(--duration) var(--delay) linear infinite}
+#event-atmosphere .fx-lava .event-shape:nth-child(even){left:auto;right:calc(var(--x)*.12)}
+#event-atmosphere .fx-lava .event-shape:after,#event-atmosphere .fx-lava:after{display:none}
+@keyframes cinder-rise{0%,100%{opacity:0}20%,55%{opacity:.95}50%{transform:translate(8px,-31vh) rotate(40deg)}100%{transform:translate(-5px,-68vh) scale(.25)}}
+@media(prefers-reduced-motion:reduce){#event-atmosphere .fx-lava .event-shape{animation:none;display:none}}
+@media(max-width:560px){.world .hero-copy{padding:82px 12px 12px}.world .home-shortcuts button{width:72px;height:68px;font-size:12px}.world .home-shortcuts img{max-height:41px;max-width:50px}}
+#game-page .train-focus .g-row>div{min-width:0;overflow-wrap:anywhere}
+#game-page .train-focus .g-row .reward-icons{display:flex;flex-wrap:wrap}
+
+/* Sharp sparks and small edge accents. */
+#event-atmosphere .event-light-mote[data-kind]{background:var(--mote-color);filter:none!important;box-shadow:none!important}
+#event-atmosphere .event-fullscreen-lights{opacity:.95}
+#event-atmosphere :is(.event-shape,.event-floating-icon,.event-signature,.event-shape img){filter:none!important;box-shadow:none!important}

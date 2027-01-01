@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101e30"><title>キノコ王国無双 | 冒険者ギルド</title><link rel="preload" as="image" href="art/battle-arena.webp"><link rel="preload" as="image" href="art/title/loading-festival.webp" fetchpriority="low"><link rel="icon" href="art/brand.svg"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="entry.css?v=94"><link rel="stylesheet" href="game.css?v=97"><link rel="stylesheet" href="ui-feedback.css"><link rel="stylesheet" href="event-fx.css"><link rel="stylesheet" href="journey.css"><script defer src="config.js?v=107"></script><script defer src="live-events.js?v=108"></script><script defer src="lucky-system.js?v=108"></script><script defer src="event-expansion.js?v=108"></script><script defer src="combat-engine.js"></script><script defer src="gesture-input.js"></script><script defer src="audio-feedback.js?v=106"></script><script defer src="ui-feedback.js?v=88"></script><script defer src="herb-garden.js"></script><script defer src="update-history.js?v=108"></script><script defer src="game.js?v=107"></script><script defer src="home.js?v=100"></script><script defer src="asset-map.js?v=106"></script><script defer src="return-refresh.js"></script><script defer src="loading.js?v=94"></script><script defer src="tutorial.js?v=97"></script><link rel="stylesheet" href="online.css?v=97"><script defer src="online.js?v=97"></script><script defer src="event-fx.js?v=106"></script><link rel="stylesheet" href="forest-polish.css?v=88"><link rel="stylesheet" href="canopy.css"><link rel="stylesheet" href="outpost.css?v=103"></head>
+<body class="is-loading"><section id="title-screen" class="entry-screen" aria-label="タイトル画面">
+ <div class="entry-mark"><img src="art/title/logo.webp" alt="キノコ王国無双" width="960" height="640"></div>
+ <div class="entry-actions"><button type="button" id="title-play" class="entry-play">プレイ<span aria-hidden="true"> ›</span></button></div>
+</section>
+<section id="loading-screen" class="entry-screen" aria-label="冒険の準備" hidden>
+ <div class="loading-mark"><img src="art/title/logo.webp" alt="キノコ王国無双"></div>
+ <p id="loading-tip"></p>
+ <div class="loading-footer">
+  <div class="loading-caption"><span>冒険の準備中</span><b id="loading-count">0%</b></div>
+  <div id="loading-track" class="loading-track">
+   <progress id="loading-progress" value="0" max="100" aria-label="冒険の準備"></progress>
+   <div class="loading-runner" aria-hidden="true"><img src="art/title/loading-runner.webp" alt=""></div>
+  </div>
+  <p id="loading-message" role="status"></p>
+  <button id="loading-retry" type="button" hidden>読み込み直す</button>
+ </div>
+</section>
+<div id="loading-transition" aria-hidden="true"></div>
+<div id="app-content" inert><header class="top"><div class="bar"><div class="brand player-title" aria-label="キノコ王国無双 プレイヤー情報"><img src="art/ui/player-level.png" alt="プレイヤーレベル"><b id="player-level">1</b><div class="title-xp"><progress id="player-xp" value="0" max="40" aria-label="プレイヤー経験値"></progress><b id="player-xp-value">0 / 40</b></div></div><div class="wallet"><span title="所持金"><img src="art/ui/coins.png" alt="所持金"><b id="coins">0</b></span><span title="召喚券"><img src="art/ui/ticket.png" alt="召喚券"><b id="tickets">0</b></span></div><div class="header-actions"><button class="mail" data-game="news" aria-label="お知らせ"><img src="art/ui/news.png" alt=""></button><button class="settings-button" data-game="settings" aria-label="設定"><img src="art/ui/settings.svg" alt=""></button></div></div></header><div class="player-hud"><div class="hud-resources"><span><img src="art/gem.svg" alt="強化素材"><b id="hud-materials">0</b></span><span><img src="art/ui/exchange.png" alt="ゴールドチケット"><b id="hud-gold">0</b></span></div><span id="autosave-indicator" data-state="idle" aria-label="保存状態"><i class="save-light"></i><span id="autosave-text">オートセーブ</span></span></div><aside id="level-reward" class="level-reward" role="status" hidden></aside><main class="world"><section class="hero"><nav class="home-shortcuts" aria-label="毎日の報酬とミッション"><button data-game="daily"><img src="art/ui/daily.png" alt=""><strong>デイリー</strong><span class="notification-badge" data-badge="daily" hidden></span></button><button data-game="missions"><img src="art/ui/mission.png" alt=""><strong>ミッション</strong><span class="notification-badge" data-badge="missions" hidden></span></button></nav><div class="hero-copy"><div class="chapter"> CHAPTER <b>01</b><em></em> ストーリー</div><h1>こもれびの森</h1><p>光る軌跡で魔法を描く。1体ずつ召喚して戦おう！</p><button class="raid" data-game="story"><img src="art/ui/story.png" alt=""> ボス討伐へ <i>›</i></button></div><div class="maptag"> STAGE <b id="stage">1-1</b></div></section>
+<button type="button" id="home-trail" data-game="story" hidden><img src="art/ui/story.png" alt=""><span><strong>冒険者の道しるべ</strong><small></small></span></button>
+<section><div class="facilities" id="facilities"></div></section>
+<section class="camp-paths" aria-label="拠点の施設"><button data-game="herbs" data-unlock-level="10" disabled><img src="art/ui/sickle.png" alt=""><span>薬草の庭<small data-camp-status><span aria-hidden="true">🔒</span> プレイヤーLv.10で解放</small></span></button><button data-game="potionShop"><img src="art/ui/potion-shop.png" alt=""><span>回復薬店<small>薬草で調合</small></span></button><button data-game="branches" data-unlock-level="20" disabled><img src="art/ui/upgrade.png" alt=""><span>熟練の枝<small data-camp-status><span aria-hidden="true">🔒</span> プレイヤーLv.20で解放</small></span></button></section>
+<section class="online-entry"><button type="button" id="online-open" hidden><span data-online-label>オンラインギルド</span></button></section>
+<section id="home-stages" class="home-stages" aria-label="期間限定ステージ"><div class="stage-strip-group"><h2>レジェンドステージ</h2><div id="home-legend-stages" class="stage-strip"></div></div><div class="stage-strip-group"><h2>イベントステージ</h2><div id="home-event-stages" class="stage-strip"></div></div></section>
+<section id="home-limited" class="home-limited" aria-label="開催中の限定ガチャ" hidden><header class="limited-section-heading"><div><small>LIMITED SUMMON</small><h2>開催中の限定ガチャ</h2></div><span id="home-limited-count"></span></header><div id="home-limited-banners" class="limited-banner-rail"></div></section>
+<nav id="guild-open" aria-label="開館中の特設施設" hidden></nav>
+<section class="event-ledger"><div class="section-title"><h2>開催中イベント</h2><small>EVENTS</small><button class="all" data-game="events"><img src="art/ui/events.png" alt="">一覧を見る　›</button></div><div class="events" id="events"></div></section></main>
+<main id="game-page" class="g-page" aria-labelledby="g-title" hidden></main>
+<footer class="dock"><nav id="dock"></nav></footer></div>
+<button type="button" id="strawberry-gift" hidden aria-label="ストロベリーのプレゼントをタップして開ける"><img src="art/events/strawberry-gift.webp" alt=""><span>タップ 0 / 8</span></button>
+<dialog id="online-guild" aria-labelledby="online-title">
+ <header><h2 id="online-title">オンラインギルド</h2><button type="button" data-close>閉じる</button></header>
+ <p id="online-status" role="status"></p>
+ <form data-register><label>表示名 <input name="name" required maxlength="18" autocomplete="off"></label><button>登録</button></form>
+ <div data-controls hidden>
+  <p>フレンドコード <code data-online-code></code> <button type="button" data-copy>コピー</button></p>
+  <p data-online-wallet></p>
+  <form data-friend><label>相手のコード <input name="code" required maxlength="16" spellcheck="false" autocomplete="off"></label><button>フレンド申請</button></form>
+  <div data-online-output></div>
+  <details>
+   <summary>トレードを申し込む</summary>
+   <form data-offer>
+    <label>相手のコード <input name="code" required maxlength="16" spellcheck="false" autocomplete="off"></label>
+    <div><label>渡す <select name="give"><option value="coins">コイン</option><option value="materials">強化素材</option></select></label><label>数量 <input type="number" name="giveCount" required min="1" max="100000"></label></div>
+    <div><label>受け取る <select name="want"><option value="materials">強化素材</option><option value="coins">コイン</option></select></label><label>数量 <input type="number" name="wantCount" required min="1" max="100000"></label></div>
+    <button>交換を申し込む</button>
+   </form>
+  </details>
+ </div>
+</dialog></body></html>

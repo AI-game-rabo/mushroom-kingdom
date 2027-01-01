@@ -1,0 +1,26 @@
+[
+  {
+    "package": "interface-sounds",
+    "author": "Kenney",
+    "page": "https://kenney.nl/assets/interface-sounds",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "archive": "interface-sounds.zip"
+  },
+  {
+    "package": "impact-sounds",
+    "author": "Kenney",
+    "page": "https://kenney.nl/assets/impact-sounds",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "archive": "impact-sounds.zip"
+  },
+  {
+    "package": "music-jingles",
+    "author": "Kenney",
+    "page": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "archive": "music-jingles.zip"
+  }
+]

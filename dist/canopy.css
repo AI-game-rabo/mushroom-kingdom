@@ -1,0 +1,102 @@
+/* Kingdom guild • portrait */
+:root{
+ --ink:#201324;--rim:#ffc651;
+ --wood:repeating-linear-gradient(178deg,#ffe5970a 0 2px,transparent 3px 7px,#2a080c19 8px 9px,transparent 10px 14px),linear-gradient(#a35226,#6a2f22 54%,#481d1d);
+ --weave:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 14px),repeating-linear-gradient(-45deg,#fff1 0 1px,transparent 1px 14px);
+ --frame:inset 0 0 0 2px #ffdf934a,0 3px 0 #170f22;
+ --round:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+}
+body,button,select,input{font-family:var(--round);font-variant-numeric:tabular-nums}
+body{background:linear-gradient(#0b333978,#071833e8),url(art/village.webp) center/cover fixed #133446}
+body .top,body .dock,#game-page .g-header,dialog .order-heading{background:var(--wood);border-color:var(--rim);box-shadow:inset 0 2px #ffc87188,0 3px #241224}
+body .player-hud{background:#19253b;border-bottom:2px solid #ecac49}
+body .wallet span,body .header-actions button{background:#181a30;border:2px solid #d69750;border-radius:13px}
+body .dock button{border-radius:14px 14px 4px 4px;color:#ffebc0;font-weight:900}
+body #dock button.active{color:#fff4b1;background:linear-gradient(#fbad19,#ba4613);box-shadow:inset 0 3px #fff08e,inset 0 0 0 2px #381519}
+body #dock button.active img{transform:translateY(-3px) scale(1.09)}
+body .world{padding-inline:clamp(10px,3vw,32px);max-width:940px}
+.world .hero{border:3px solid #ffda72;box-shadow:0 0 0 3px var(--ink),0 6px #491f18;border-radius:24px 8px;align-items:flex-end;min-height:clamp(220px,54vw,360px)}
+.world .hero:before{background:url(art/kingdom.webp) 58% center/cover;filter:none}
+.world .hero:after{background:linear-gradient(20deg,#151325eb,transparent 57%)}
+.world .hero .home-shortcuts{left:9px;top:9px;right:auto;gap:7px}
+.world .hero .home-shortcuts button{border:2px solid #251931;background:linear-gradient(#278cd5,#17499d);box-shadow:var(--frame);border-radius:16px;width:clamp(64px,18vw,84px);height:69px;font-size:12px;padding:2px}
+.world .hero .home-shortcuts button+button{background:linear-gradient(#bb55ee,#6921aa)}
+.world .home-shortcuts button img{width:44px;height:41px;object-fit:contain}
+.world .hero .hero-copy{padding:86px 10px 12px}
+.world .hero .hero-copy h1{font-size:clamp(22px,6vw,36px);line-height:1.18;margin:5px 0 10px;color:#fff5ce}
+.world .hero-copy .chapter,.world .maptag{background:#1c1426de;color:#ffe285;border:1px solid #efb951;border-radius:20px;font-size:10px;padding:4px 9px}
+.world .hero-copy p{display:none}
+.world .facility,.world .camp-paths button,#guild-open button{border:2px solid var(--ink);box-shadow:var(--frame);border-radius:17px 7px;overflow:hidden}
+.world .facility{background:repeating-conic-gradient(from 5deg at 50% 47%,#ffffff0d 0 12deg,transparent 12deg 24deg),linear-gradient(160deg,color-mix(in srgb,var(--tile),white 20%),var(--tile) 60%,#201539);min-height:86px}
+.world .facility img{height:53px}
+.world .camp-paths button{background:linear-gradient(120deg,#246258,#11333e)}
+.world .section-title h2,.world .stage-strip-group h2,.world .limited-section-heading h2{color:#ffe5a4;letter-spacing:.03em}
+.world .eventcard,.world .stage-home-card,.world .limited-banner-card{border-radius:14px 5px;border:2px solid #f8c061;box-shadow:var(--frame)}
+#game-page{--sky:#164865;background:var(--weave),linear-gradient(150deg,var(--sky),#10172f 80%);border-color:#f1b151}
+#game-page:is([data-view=team],[data-view=upgrade],[data-view=jobs],[data-view=herbs],[data-view=branches]){--sky:#116258}
+#game-page:is([data-view=summon],[data-view=eventHub],[data-view=events],[data-view=blockReveal],[data-view=summonReveal]){--sky:#532c87}
+#game-page:is([data-view=missions],[data-view=daily]){--sky:#0b7792;background:linear-gradient(#ffffff10 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#ffffff10 1px,transparent 1px) 0 0/24px 24px,linear-gradient(var(--sky),#173257)}
+#game-page .g-header h2{color:#ffe6a2;font-size:19px;letter-spacing:.04em}
+#game-page .g-header button{border-radius:30px;background:#23223b;border:2px solid #f7c26c;padding:6px 13px;color:white}
+#game-page :is(.g-row,.job-card,.mission-row,.branch-node,.g-offer,.live-event-card,.event-stage-card,.next-event,.train-focus,.action-result,.character-power),dialog.order-dialog{border:2px solid #161326;border-radius:16px 7px;box-shadow:var(--frame)}
+#game-page :is(.g-row,.job-card,.branch-node,.mission-row,.g-offer){background:linear-gradient(120deg,#234369,#152842);color:#fff8e3}
+#game-page .g-offer:nth-child(even){background:linear-gradient(125deg,#533675,#212343)}
+#game-page .mission-row.claimable{background:linear-gradient(115deg,#13503c,#163958);border-color:#ffd461}
+#game-page .mission-row{grid-template-columns:minmax(0,1fr) 74px}
+#game-page .mission-title{font-size:14px}
+#game-page .mission-action button{width:100%;min-height:40px;padding:4px;font-size:13px}
+#game-page :is(.g-slot,.g-card,.branch-option-card){border-radius:13px 5px}
+#game-page :is(.g-slot,.g-card,.branch-option-card).chosen{outline:3px solid #ffce36;outline-offset:-2px}
+#game-page .train-rail .g-card:not(.chosen){opacity:.79;transform:scale(.94)}
+#game-page :is(.gacha-tabs,.mission-tabs){background:#16142b;border-radius:14px;padding:4px}
+#game-page :is(.gacha-tabs,.mission-tabs) button{min-height:40px;border-radius:10px;font-weight:900}
+#game-page :is(.gacha-tabs,.mission-tabs) button.active{background:#ffc538;color:#251627;text-shadow:none;-webkit-text-stroke:0}
+#game-page .gacha-screen{border:2px solid #eab153;border-radius:19px;background:linear-gradient(#492687,#221940);box-shadow:var(--frame)}
+#game-page .gesture-field,#game-page .village-map,#game-page .garden-wrap{border-color:#ffc65f;box-shadow:inset 0 0 0 2px #321735}
+body :is(.g-btn,.raid,.brew-button,.hero h1,.facility strong,.g-header h2,.home-shortcuts strong,.guild-room h2,#guild-open strong,#dock button){font-weight:900;paint-order:stroke fill;-webkit-text-stroke:3px #201327;text-shadow:0 2px #201327}
+body :is(.g-btn,.raid,.brew-button){--hi:#36bffe;--lo:#116acb;clip-path:none;background:linear-gradient(115deg,transparent 24%,#fff2 24% 30%,transparent 30% 34%,#fff1 34% 37%,transparent 37%),linear-gradient(var(--hi) 47%,var(--lo) 50%);color:white;border:2px solid #221323;border-radius:13px;box-shadow:inset 0 2px #fff8,inset 0 -3px #280b223b,0 2px #1a1022;min-height:43px}
+body :is(.g-btn.green,.brew-button){--hi:#82d940;--lo:#249c38}
+body .g-btn.purple{--hi:#b661ff;--lo:#7725ca}
+body .g-btn.red{--hi:#ff7152;--lo:#d82d20}
+body :is(.g-btn.amber,.g-btn[data-do=upgrade],.g-btn[data-do=buy],.g-btn[data-do=festivalConfirm],.world .hero .raid){--hi:#ffdf44;--lo:#f59b0e}
+.world .hero .raid{font-size:18px;padding:5px 14px;min-height:46px;width:auto}
+body button:active:not(:disabled){translate:0 2px}
+body button:disabled{opacity:.58}
+body button:focus-visible{outline:3px solid #fff18a;outline-offset:2px}
+#guild-open:not([hidden]){display:grid;gap:8px;margin-top:15px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+#guild-open button{position:relative;isolation:isolate;min-height:85px;text-align:left;padding:12px 66px 12px 13px;background-size:cover;background-position:50% 48%;color:white;border-color:#ffcc64}
+#guild-open button:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#191029ee,transparent 91%);z-index:-1}
+#guild-open small,#guild-open strong{display:block}
+#guild-open small{color:#ffe47e;font-weight:900;font-size:12px}
+#guild-open strong{font-size:18px}
+#guild-open b{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:#ffcb32;color:#251629;border:2px solid #291328;border-radius:12px;padding:10px}
+.guild-links{display:flex;overflow:auto;gap:6px}
+.guild-links button{flex:none}
+.guild-room{--accent:#ffcd59;background:#1a203b;border:2px solid var(--accent);border-radius:21px 7px;overflow:hidden;box-shadow:0 4px #130f22}
+.room-livecodes{--accent:#75ebff}
+.room-characterfusion{--accent:#efa2ff}
+.room-blockfusion{--accent:#ff9953}
+.guild-room header{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;background-size:cover;background-position:center;min-height:clamp(125px,36vw,235px);padding:10px 14px;box-shadow:inset 0 -70px 44px -32px #0e0922}
+.guild-room header span{background:#12122cea;color:var(--accent);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:800}
+.guild-room header h2{margin:0;font-size:clamp(18px,5vw,26px);color:#fff8d9}
+.guild-tools,.guild-room details{padding:12px 14px;background:radial-gradient(ellipse at top,#ffffff0c,transparent)}
+.guild-room details{font-size:14px;line-height:1.65}
+.guild-room summary{color:var(--accent);cursor:pointer}
+.guild-tools p{font-size:14px;margin:6px 0 10px;line-height:1.55}
+.guild-tools h3{margin:6px 0;font-size:16px}
+.guild-tools>.g-btn,.guild-tools section button{width:100%;font-size:16px}
+.guild-tools .festival-portrait{float:right;width:76px;height:68px;object-fit:contain}
+.guild-room .festival-calendar{clear:both;grid-template-columns:repeat(3,1fr);padding-block:8px}
+.guild-room .festival-calendar div{background:#272d55;font-weight:800;font-size:14px;border:2px solid #505f83;padding:7px}
+.guild-room .festival-calendar .claimed{background:#10534d;border-color:#63d392}
+.guild-room .festival-calendar div:last-child{grid-column:1/-1;background:linear-gradient(115deg,#803b21,#b86620);border-color:#ffd35d}
+.guild-tools .g-row{display:flex;align-items:center;gap:7px;padding:6px;margin:6px 0}
+.guild-tools .g-row .g-sprite{width:48px;height:52px;object-fit:contain}
+.guild-tools .g-row span{flex:1;min-width:0;font-size:14px}
+.guild-tools .g-row small{display:block;color:#ffdf88}
+.guild-tools .g-row button{flex:none;padding:5px 8px}
+.guild-tools section{background:linear-gradient(120deg,#5b3033,#271a36);border:1px solid var(--accent);padding:10px;margin-bottom:9px;border-radius:14px}
+.forge-gem{float:right;width:22%;max-height:74px;object-fit:contain}
+.guild-tools output,.guild-tools input{display:block;width:100%;padding:12px;text-align:center;margin-bottom:10px;font-size:18px;background:#0b1531;border:2px solid var(--accent);color:#c7f8ff;border-radius:12px}
+.guild-tools output{font:bold 23px monospace;letter-spacing:2px;background:var(--weave),#112846}
+@media(max-width:365px){.world .hero .hero-copy h1{font-size:20px}.world .hero .raid{font-size:16px}.world .maptag{right:5px;padding:4px}.guild-tools .g-row .g-sprite{width:35px}}

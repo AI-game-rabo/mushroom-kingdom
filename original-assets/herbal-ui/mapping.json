@@ -1,0 +1,54 @@
+[
+  {
+    "source": "1-10BDF092-1C4A-413A-9DD7-04EECF4DCAB5.PNG",
+    "asset": "art/ui/sickle.png",
+    "mode": "RGBA",
+    "size": [
+      1312,
+      1199
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "source": "2-81BE10CC-ADB8-42D9-9C15-BEB188501A52.PNG",
+    "asset": "art/ui/herb.png",
+    "mode": "RGBA",
+    "size": [
+      1312,
+      1199
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "source": "3-D47CC556-6D80-4C33-A5DD-9E46C02B938C.PNG",
+    "asset": "art/ui/potion-shop.png",
+    "mode": "RGBA",
+    "size": [
+      1312,
+      1199
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "source": "4-8388EB03-0BFB-44FB-8B92-BD91DDF0A5BD.PNG",
+    "asset": "art/ui/potion.png",
+    "mode": "RGBA",
+    "size": [
+      1312,
+      1199
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  }
+]

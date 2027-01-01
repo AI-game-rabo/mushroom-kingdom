@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300">
+<defs>
+<linearGradient id="r" x2=".28" y2="1"><stop stop-color="#ffb26a"/><stop offset=".37" stop-color="#e76643"/><stop offset=".74" stop-color="#b64235"/><stop offset="1" stop-color="#782f38"/></linearGradient>
+<linearGradient id="f" x2=".24" y2="1"><stop stop-color="#ffe8b1"/><stop offset=".6" stop-color="#e3bd84"/><stop offset="1" stop-color="#b58a62"/></linearGradient>
+<linearGradient id="b" x2=".32" y2="1"><stop stop-color="#b78556"/><stop offset=".6" stop-color="#7e583d"/><stop offset="1" stop-color="#563f34"/></linearGradient>
+<linearGradient id="g" x2=".38" y2="1"><stop stop-color="#fff2a5"/><stop offset=".5" stop-color="#eeb14e"/><stop offset="1" stop-color="#a6682c"/></linearGradient>
+<linearGradient id="l" x2=".46" y2="1"><stop stop-color="#a8bc6c"/><stop offset=".5" stop-color="#667d4a"/><stop offset="1" stop-color="#384d40"/></linearGradient></defs>
+<g stroke="#49352e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<!-- Knotted roots and travelling cloak -->
+<path d="M130 147Q179 137 231 155Q254 182 266 227Q274 248 292 262Q275 260 266 254L268 264Q246 264 230 254Q198 276 162 262Q142 279 117 270L121 258L96 258Q113 230 117 195Z" fill="#536e50"/>
+<path d="M135 218Q122 230 121 243Q121 259 102 269Q119 274 132 267Q134 281 146 278Q155 273 162 257L173 226Z M198 224Q200 252 194 270Q202 279 214 270Q221 281 230 273Q243 277 253 266Q237 260 235 244L233 220Z" fill="url(#b)"/>
+<path d="M137 139Q120 149 113 175Q91 181 90 201Q84 220 96 230Q108 239 120 226Q140 222 150 198ZM216 145Q249 146 262 174Q278 183 281 206Q280 223 265 220Q256 234 239 223L214 200Z" fill="url(#b)"/>
+<path d="M105 199Q100 212 102 224M119 197Q111 210 113 219M257 190Q267 200 268 212M175 215L168 242M141 244L137 260M219 246L228 263" fill="none" stroke="#b28a58" stroke-width="3"/>
+<path d="M125 131Q100 176 122 194Q147 219 212 204Q242 200 248 170Q250 139 222 117Z" fill="url(#f)"/>
+<!-- Bristling brow and bright, unconcerned eyes -->
+<path d="M125 156Q131 149 149 165Q138 169 128 163Z M163 161Q176 143 203 148Q190 162 165 166Z" fill="#685037" stroke-width="2"/>
+<path d="M128 165L146 171Q136 182 129 177Q125 174 128 165Z M167 171L189 161Q192 175 181 180Q171 182 167 171Z" fill="#fff1bd" stroke-width="2.5"/>
+<ellipse cx="133" cy="171" rx="3.4" ry="5" fill="#46392d" stroke="none"/><ellipse cx="173" cy="173" rx="3.6" ry="5" fill="#46392d" stroke="none"/>
+<path d="M143 183Q147 179 154 181 M140 191Q151 187 164 190" fill="none" stroke-width="2.5"/>
+<path d="M126 190Q127 201 140 202Q154 199 164 198Q159 209 145 211Q165 218 184 201Q178 217 164 225Q138 222 125 207Q114 205 113 196Z" fill="#e5d3a3" stroke-width="2.5"/>
+<!-- Overlapping bark plates and chest medallion -->
+<path d="M126 208Q138 218 153 220L151 240L134 247L120 236Z M161 213Q185 213 200 204L208 228L191 247L157 241Z M205 199Q219 194 238 185L244 206L230 227L210 231Z" fill="url(#b)"/>
+<path d="M132 217L141 225L137 237M172 224L185 220L181 233M219 207L231 199L226 213" fill="none" stroke="#c49561" stroke-width="3"/>
+<path d="M114 175Q100 166 91 172Q94 153 111 149Q103 146 97 144Q112 131 134 144L142 150Q131 161 114 175Z M207 155Q224 128 250 139Q242 147 239 149Q260 146 272 162Q257 161 247 164L258 171Q231 180 212 168Z" fill="url(#l)"/>
+<path d="M115 157Q124 149 132 148M222 157Q236 146 244 144" fill="none" stroke="#b6bd7c" stroke-width="2"/>
+<path d="M190 191L201 187L210 197L204 210L190 212L184 201Z" fill="url(#g)"/><path d="M192 199L200 193L205 198L200 206L194 206Z" fill="#4da185" stroke-width="2"/>
+<!-- Spotted royal cap, ribbed underside -->
+<path d="M53 142Q73 134 95 107Q110 76 138 66Q179 43 218 68Q251 82 272 113Q285 129 307 139Q312 147 296 152Q263 162 218 148Q183 137 145 148Q100 165 70 155Q49 149 53 142Z" fill="url(#r)" stroke-width="5"/>
+<path d="M56 144Q83 147 116 139Q155 128 184 130Q202 129 234 137Q271 148 303 143Q267 161 229 150Q186 136 152 145Q105 164 72 154Z" fill="#f0bc84" stroke-width="2.5"/>
+<path d="M82 148L91 153M104 145L112 151M130 140L137 145M220 138L215 145M248 145L242 150M272 148L267 153" fill="none" stroke="#b27b56" stroke-width="2"/>
+<g stroke="none" fill="#ffe8ac"><path d="M90 125Q102 105 115 104Q125 105 117 116Q108 128 90 125ZM134 86Q139 77 147 78Q155 82 145 88Q136 92 134 86ZM150 117Q157 105 168 105Q183 104 181 113Q179 122 159 123Q149 123 150 117ZM219 87Q234 89 241 101Q244 109 233 106Q218 100 216 93Q215 88 219 87ZM250 122Q258 116 270 127Q272 134 259 132Q250 130 250 122Z"/></g>
+<!-- Ancient leaf crown, inset green jewel -->
+<path d="M137 76L120 33L147 47L155 18L178 40L200 10L208 44L235 28L222 71Q180 61 137 76Z" fill="url(#g)"/>
+<path d="M136 65Q178 51 224 62L222 74Q177 65 138 79Z" fill="#e4a648"/>
+<path d="M153 27L159 46L166 49M200 21L195 44M128 40L141 51" fill="none" stroke="#fff0ac" stroke-width="3"/>
+<path d="M173 54L184 43L195 54L184 69Z" fill="#4c9171" stroke-width="2.5"/><path d="M184 47L180 55L184 59" fill="none" stroke="#a9d4ad" stroke-width="2"/>
+</g></svg>

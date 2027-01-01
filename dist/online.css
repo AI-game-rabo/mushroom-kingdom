@@ -1,0 +1,65 @@
+#online-open:not([hidden]) {
+ display:block;
+ width:100%;
+ margin:0 0 .75rem;
+}
+#online-open,#online-guild button {
+ min-height:44px;
+ padding:.45rem .7rem;
+ border:1px solid #f4bd58;
+ border-radius:7px;
+ background:linear-gradient(#ffe681,#e79531);
+ color:#2e1709;
+ font:800 1rem system-ui,sans-serif;
+}
+#online-guild {
+ box-sizing:border-box;
+ width:min(94vw,520px);
+ max-height:88dvh;
+ margin:auto;
+ padding:1rem;
+ overflow:auto;
+ border:2px solid #d9a753;
+ border-radius:15px;
+ background:#292319;
+ color:#fff4ce;
+ box-shadow:0 10px 42px #0008;
+ font:500 1rem/1.5 system-ui,sans-serif;
+}
+#online-guild::backdrop {background:#130e08bc}
+#online-guild header {display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+#online-guild h2,#online-guild h3 {color:#ffde8f;margin:0}
+#online-guild section {border-top:1px solid #8c6b3b;margin-top:1rem;padding-top:.75rem}
+#online-guild p {margin:.45rem 0}
+#online-guild #online-status:empty {display:none}
+#online-guild form {display:grid;gap:.5rem;margin:.7rem 0}
+#online-guild label {display:grid;gap:.22rem}
+#online-guild input,#online-guild select {
+ box-sizing:border-box;width:100%;min-height:44px;padding:.35rem .6rem;
+ color:#fff4ce;background:#18140e;border:1px solid #b88d4b;border-radius:5px;font:inherit;
+}
+#online-guild input,#online-guild code {user-select:text;-webkit-user-select:text}
+#online-guild form div {display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#online-guild section button {margin:.35rem .35rem .25rem 0}
+#online-guild button:disabled {opacity:.54}
+#online-guild details {margin-top:1rem}
+#online-guild summary {cursor:pointer;padding:.6rem 0;color:#ffde8f;font-weight:800}
+#online-guild progress {display:block;width:100%;accent-color:#df6247}
+.online-member {display:grid;grid-template-columns:1fr auto;column-gap:.6rem;margin:.4rem 0;padding:.4rem .6rem;background:#3e3224;border-radius:4px}
+.online-member small {grid-row:2;opacity:.9}
+
+.online-entry:has(button[hidden]) {display:none}
+.world #online-open:not([hidden]) {
+ display:flex;
+ align-items:center;
+ padding:12px 17px;
+ min-height:100px;
+ text-align:left;
+ color:#fff1bd;
+ font-size:clamp(17px,5vw,25px);
+ text-shadow:0 2px 2px #23140c;
+ border:2px solid #e8be69;
+ border-radius:14px 5px;
+ background:linear-gradient(90deg,#1f160fe8 0%,#25170a91 48%,transparent),url(art/guild-online.webp) center 55%/cover,#352618;
+ box-shadow:inset 0 0 0 2px #3e240e,0 4px #21170f;
+}

@@ -1,0 +1,46 @@
+/* Title and loading share the same viewport as the mobile game. */
+#title-screen,#loading-screen{position:fixed;isolation:isolate;inset:0;z-index:12000;box-sizing:border-box;min-width:0;overflow:auto;background-color:#152620;background-position:center;background-size:cover;color:#fff3d2}
+#title-screen[hidden],#loading-screen[hidden]{display:none!important}
+#title-screen{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;padding:clamp(20px,6svh,60px) 12px max(32px,calc(env(safe-area-inset-bottom,0px) + 24px));background-image:linear-gradient(180deg,#21120b28 32%,transparent 64%,#13130bd4),url(art/title/mushroom-gate.webp)}
+.entry-mark{width:min(88vw,460px);margin-inline:auto}
+.entry-mark img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px #190d0a) drop-shadow(0 0 2px #ffdb7e)}
+.entry-actions{display:flex;justify-content:center;width:100%}
+.entry-play{width:min(74vw,330px);min-height:58px;border:2px solid #ffed9b;border-radius:12px 4px 12px 4px;background:linear-gradient(#ffdf74,#ec8b20 63%,#a84a17);box-shadow:0 4px #442013,0 8px 20px #1b0e0b99,inset 0 0 0 2px #9e471a73;color:#321507;font:900 clamp(23px,6vw,31px)/1 system-ui,sans-serif;cursor:pointer}
+.entry-play span{margin-left:18px}
+.entry-play:focus-visible,#loading-screen button:focus-visible{outline:3px solid #b8fff4;outline-offset:4px}
+#loading-screen {
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows: minmax(0,1fr) auto minmax(0,.67fr);
+ justify-items:center;
+ padding:max(18px,env(safe-area-inset-top,0px)) 24px max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));
+ background-image:linear-gradient(180deg,#180f1b32 0%,transparent 33%,#1b171c22 47%,#191319af 62%,#131213dd 100%),url(art/title/loading-festival.webp);
+ text-shadow:0 2px 3px #181115,0 0 12px #201619;
+}
+.loading-mark {width:min(80vw,410px);align-self:start}
+.loading-mark img {display:block;width:100%;max-height:27svh;object-fit:contain;filter:drop-shadow(0 4px 6px #1e1014cc)}
+#loading-screen #loading-tip {
+ align-self:center;
+ max-width:25em;
+ margin:0;
+ min-height:3.2em;
+ color:#fff8df;
+ text-align:center;
+ font:800 clamp(15px,4.1vw,21px)/1.6 system-ui,sans-serif;
+}
+.loading-footer {align-self:end;width:min(100%,430px);padding-inline:12px;box-sizing:border-box}
+.loading-caption {display:flex;justify-content:space-between;gap:8px;margin-bottom:26px;font-weight:800;font-size:14px}
+#loading-screen #loading-count {color:#ffe69b;font-variant-numeric:tabular-nums}
+.loading-track {position:relative}
+#loading-screen progress {display:block;width:100%;height:9px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#1e161a;appearance:none;accent-color:#ffcb62;box-shadow:0 0 0 1px #fff2b99c}
+#loading-screen progress::-webkit-progress-bar {background:#1e161a}
+#loading-screen progress::-webkit-progress-value {background:linear-gradient(#fff0a1,#f39c31);border-radius:8px}
+#loading-screen progress::-moz-progress-bar {background:linear-gradient(#fff0a1,#f39c31);border-radius:8px}
+.loading-runner {position:absolute;left:var(--loading-fill,0%);bottom:6px;width:58px;transform:translateX(-50%);pointer-events:none}
+.loading-runner img {display:block;width:100%;filter:drop-shadow(0 2px 2px #190e14);animation:runner-step .38s ease-in-out infinite alternate}
+#loading-screen #loading-message {min-height:1.4em;color:#fff4da;font-size:12px;line-height:1.4;margin:10px 0 0}
+#loading-screen #loading-retry {padding:8px 14px;background:#ffc866;color:#361c0c;border:1px solid #ffe795;border-radius:7px;min-height:40px;font-weight:900}
+#loading-transition {position:fixed;inset:0;z-index:12001;background:#fff;opacity:0;pointer-events:none;transition:opacity 900ms ease-in-out}
+#loading-transition.is-white {opacity:1;pointer-events:auto;transition-duration:1100ms}
+@keyframes runner-step {to{transform:translateY(-4px) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.loading-runner img{animation:none}}
